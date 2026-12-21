@@ -163,6 +163,7 @@
   <h1 id="done-title">Sending&hellip;</h1>
   <div class="card">
     <p id="done-msg" role="status">Sending the responses. Please keep this page open.</p>
+    <p id="done-ref" class="small muted hidden"></p>
     <div class="row hidden" id="retry-row">
       <button id="retry">Try again</button>
     </div>
@@ -383,6 +384,9 @@
       sent = true;
       $('done-title').textContent = 'Complete';
       $('done-msg').textContent = 'Thank you. The responses have been received. This page can now be closed.';
+      $('done-ref').textContent = 'Reference: ' + RESPONSE_ID + '. It is not linked to you. To have these ' +
+        'responses withdrawn later, quote this reference.';
+      $('done-ref').classList.remove('hidden');
     } else {
       $('done-title').textContent = 'Not sent yet';
       $('done-msg').textContent = 'The responses could not be sent. They are still held on this page: ' +
