@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effort categorization study</title>
+<style>
+  :root {
+    --ink: #1d1b19;
+    --muted: #6b6560;
+    --line: #ddd7d0;
+    --bg: #faf8f5;
+    --panel: #fff;
+    --accent: #3d5a45;
+    --accent-soft: #eaf0ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 20px; font-weight: 600; }
+  h2 { font-size: 1.15rem; margin: 0 0 14px; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 22px; margin-bottom: 18px;
+  }
+  button {
+    font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--accent);
+    background: var(--accent); color: #fff; padding: 11px 20px; font-weight: 500;
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button.ghost { background: transparent; color: var(--accent); }
+  .choices { display: grid; gap: 10px; margin: 20px 0 0; }
+  .choice {
+    display: block; width: 100%; text-align: left; background: var(--panel);
+    border: 1px solid var(--line); color: var(--ink); padding: 14px 16px;
+    border-radius: 9px; font-weight: 400;
+  }
+  .choice:hover, .choice:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+  .choice b { display: block; font-weight: 600; }
+  .choice span { color: var(--muted); font-size: 0.88rem; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 22px; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .situation { font-size: 1.2rem; line-height: 1.45; margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .scale { margin: 0 0 20px; }
+  .scale p { margin: 0 0 8px; font-weight: 500; }
+  select {
+    width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--panel); color: var(--ink);
+  }
+  select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  textarea, input[type=text] {
+    width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--panel); color: var(--ink); resize: vertical;
+  }
+  label.q { display: block; font-weight: 500; margin: 18px 0 6px; }
+  details { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 0.92rem; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ========== 1. INTRO ========== -->
+<section id="s-intro">
+  <h1>Effort categorization study</h1>
+  <div class="card">
+    <p>This study examines a method for sorting the work an organisation carries out. The purpose is to
+       establish whether the categories hold up when they are applied by someone other than their author.</p>
+    <p>Four definitions are given, then twenty situations to be sorted, then a short set of questions.
+       It takes about fifteen minutes.</p>
+    <p>There are no correct answers. A situation that fits badly is the most useful result the study can
+       produce, so no effort should be made to force a fit.</p>
+    <p class="small muted"><b>How responses are handled.</b> Responses are anonymous. They are sent
+       when Finish is pressed and used only for this study. Results may be published in a practitioner article. No information identifying a
+       respondent or their employer is recorded or published, and responses may be withdrawn on request.</p>
+    <p class="small muted"><b>Two requests.</b> Complete it alone, without discussion with others taking
+       part. And answer quickly: first instinct is what the study measures, not considered judgement.</p>
+  </div>
+  <button id="go-brief">Start</button>
+</section>
+
+<!-- ========== 2. BRIEFING ========== -->
+<section id="s-brief" class="hidden">
+  <h1>The four categories</h1>
+  <div class="card">
+    <p>Four ways an organisation can change work it already does.</p>
+    <table>
+      <tbody>
+        <tr><th>Consolidation</th><td><b>Do it less.</b> Remove redundancy. Several things doing the same job become one.</td></tr>
+        <tr><th>Modernization</th><td><b>Do it different.</b> Replace the approach, keep the outcome.</td></tr>
+        <tr><th>Optimization</th><td><b>Do it better.</b> Improve efficiency within the approach you already have.</td></tr>
+        <tr><th>Automation</th><td><b>Do it with technology.</b> Remove manual effort.</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:16px">That is the whole briefing. You can reopen it at any
+       point during the sort.</p>
+  </div>
+  <button id="go-sort">Begin sorting</button>
+</section>
+
+<!-- ========== 3. SORT ========== -->
+<section id="s-sort" class="hidden">
+  <div class="bar"><i id="prog"></i></div>
+  <p class="small muted" id="counter">1 of 20</p>
+  <div class="card">
+    <p class="situation" id="situation">—</p>
+    <div class="choices" id="choices"></div>
+  </div>
+  <details>
+    <summary>Remind me of the four categories</summary>
+    <table style="margin-top:10px">
+      <tbody>
+        <tr><th>Consolidation</th><td>Do it less. Remove redundancy.</td></tr>
+        <tr><th>Modernization</th><td>Do it different. Replace the approach, keep the outcome.</td></tr>
+        <tr><th>Optimization</th><td>Do it better. Improve efficiency within the current approach.</td></tr>
+        <tr><th>Automation</th><td>Do it with technology. Remove manual effort.</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<!-- ========== 4. QUESTIONS ========== -->
+<section id="s-quest" class="hidden">
+  <h1>A few questions</h1>
+  <div class="card">
+    <p class="small muted">Level of agreement with each statement.</p>
+    <div id="likert"></div>
+  </div>
+  <div class="card">
+    <label class="q" for="o1">Which situation was the hardest to place, and for what reason?</label>
+    <textarea id="o1" rows="3" maxlength="4000"></textarea>
+    <label class="q" for="o2">Was any action suggested by a situation that none of the four categories allowed?</label>
+    <textarea id="o2" rows="3" maxlength="4000"></textarea>
+    <label class="q" for="o3">What should be added or removed?</label>
+    <textarea id="o3" rows="3" maxlength="4000"></textarea>
+  </div>
+  <div class="card">
+    <p class="small muted">Background, so the group can be described without identifying anyone.</p>
+    <label class="q" for="a1">Approximate years of experience in this field</label>
+    <input type="text" id="a1" maxlength="4000">
+    <label class="q" for="a2">Current type of role (a word or two)</label>
+    <input type="text" id="a2" maxlength="4000">
+    <label class="q" for="a3">Approximate size of organisation</label>
+    <input type="text" id="a3" maxlength="4000">
+  </div>
+  <button id="finish">Finish</button>
+</section>
+
+<!-- ========== 5. DONE ========== -->
+<section id="s-done" class="hidden">
+  <h1 id="done-title">Sending&hellip;</h1>
+  <div class="card">
+    <p id="done-msg" role="status">Sending the responses. Please keep this page open.</p>
+    <p id="done-ref" class="small muted hidden"></p>
+    <div class="row hidden" id="retry-row">
+      <button id="retry">Try again</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Collector endpoint: the endpoint_url output of the deploy. Nothing is
+  // sent anywhere until Finish is pressed.
+  var ENDPOINT = 'https://effort-study-collector-uk4gxpp6cq-ue.a.run.app/';
+
+  // One id per completed sort. Every send attempt reuses it, so the server
+  // stores the response once however many times it is retried.
+  var RESPONSE_ID = (function () {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  })();
+
+  var CATS = [
+    { key: 'Consolidation', note: 'Do it less' },
+    { key: 'Modernization', note: 'Do it different' },
+    { key: 'Optimization', note: 'Do it better' },
+    { key: 'Automation', note: 'Do it with technology' }
+  ];
+
+  var ITEMS = [
+    'Three regional teams each produce a weekly sales summary from the same underlying data, with slightly different totals.',
+    'A nightly batch job takes four hours and has not been tuned since it was written.',
+    'An analyst spends the first two hours of every Monday copying figures from one system into a spreadsheet.',
+    'A core reporting platform runs on a database version the vendor stops supporting next year.',
+    'Finance and operations each licence a separate forecasting tool.',
+    'A monthly reconciliation is done by hand because the two systems have never been connected.',
+    'Customer records are entered twice, once in the CRM and once in billing.',
+    'A business unit wants a capability the company has never had: predicting demand at store level.',
+    'A server estate runs at 12 per cent average utilisation.',
+    'Four different ticketing tools are in use across the company.',
+    'A document approval takes nine days, seven of which are spent waiting.',
+    'A twenty-year-old application works correctly, but one person understands it.',
+    'Three separate to-do lists are kept in different apps.',
+    'The same status update email is rewritten every Friday.',
+    'A team proposes building an AI assistant to answer internal policy questions.',
+    'A quarterly report is produced for a committee that has not met in a year.',
+    'A pipeline built for one use case is now used by nine teams and has no owner.',
+    'Expense approvals route through three managers, two of whom always approve.',
+    'A vendor contract auto-renews annually and usage has not been reviewed since signing.',
+    'Two acquired companies run separate payroll systems.'
+  ];
+
+  var STATEMENTS = [
+    'Every situation fitted one of the four categories.',
+    'For most situations, one category was clearly correct.',
+    'Each situation could be decided quickly, without reference to data.',
+    'The four categories would apply to individual work, not only to an organisation\u2019s.',
+    'The order in which the four are applied matters.',
+    'This approach would be usable with a working team.'
+  ];
+
+  var SCALE = ['Strongly disagree', 'Disagree', 'Neither', 'Agree', 'Strongly agree'];
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(id) {
+    ['s-intro', 's-brief', 's-sort', 's-quest', 's-done'].forEach(function (s) {
+      $(s).classList.toggle('hidden', s !== id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // Randomised presentation order, true item numbers preserved.
+  var order = ITEMS.map(function (_, i) { return i; });
+  for (var i = order.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = order[i]; order[i] = order[j]; order[j] = t;
+  }
+
+  var answers = [];
+  var pos = 0;
+  var shownAt = 0;
+
+  function renderChoices() {
+    var box = $('choices');
+    box.replaceChildren();
+    CATS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      var strong = document.createElement('b');
+      strong.textContent = c.key;
+      var sp = document.createElement('span');
+      sp.textContent = c.note;
+      b.append(strong, sp);
+      b.addEventListener('click', function () { pick(c.key); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderItem() {
+    var idx = order[pos];
+    $('situation').textContent = ITEMS[idx];
+    $('counter').textContent = (pos + 1) + ' of ' + ITEMS.length;
+    $('prog').style.width = ((pos / ITEMS.length) * 100) + '%';
+    renderChoices();
+    shownAt = Date.now();
+  }
+
+  function pick(cat) {
+    answers.push({
+      item: order[pos] + 1,
+      shownAs: pos + 1,
+      choice: cat,
+      seconds: Math.round((Date.now() - shownAt) / 100) / 10
+    });
+    pos++;
+    if (pos < ITEMS.length) {
+      renderItem();
+    } else {
+      $('prog').style.width = '100%';
+      show('s-quest');
+    }
+  }
+
+  function renderLikert() {
+    var box = $('likert');
+    box.replaceChildren();
+    STATEMENTS.forEach(function (text, n) {
+      var wrap = document.createElement('div');
+      wrap.className = 'scale';
+      var q = document.createElement('p');
+      q.textContent = (n + 1) + '. ' + text;
+      var sel = document.createElement('select');
+      sel.id = 'q' + n;
+      sel.setAttribute('aria-label', text);
+      var blank = document.createElement('option');
+      blank.value = '';
+      blank.textContent = 'Select\u2026';
+      sel.appendChild(blank);
+      SCALE.forEach(function (label, v) {
+        var o = document.createElement('option');
+        o.value = String(v + 1);
+        o.textContent = label;
+        sel.appendChild(o);
+      });
+      wrap.append(q, sel);
+      box.appendChild(wrap);
+    });
+  }
+
+  function payload() {
+    var likert = STATEMENTS.map(function (_, n) {
+      var el = $('q' + n);
+      return el && el.value ? Number(el.value) : null;
+    });
+    return {
+      response_id: RESPONSE_ID,
+      answers: answers,
+      likert: likert,
+      open: { hardest: $('o1').value, notAllowed: $('o2').value, addRemove: $('o3').value },
+      about: { years: $('a1').value, role: $('a2').value, orgSize: $('a3').value }
+    };
+  }
+
+  var sent = false;
+  var sending = false;
+
+  function once(body) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: body,
+      credentials: 'omit',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && j.ok) return 'ok';
+        // 4xx will fail the same way again; 5xx and 429 are worth retrying.
+        return (r.status >= 500 || r.status === 429) ? 'retry' : 'fail';
+      });
+    }, function () {
+      if (timer) clearTimeout(timer);
+      return 'retry';
+    });
+  }
+
+  function send() {
+    if (sending || sent) return;
+    sending = true;
+    $('done-title').textContent = 'Sending\u2026';
+    $('done-msg').textContent = 'Sending the responses. Please keep this page open.';
+    $('retry-row').classList.add('hidden');
+    var body = JSON.stringify(payload());
+    var waits = [0, 2000, 5000];
+    var attempt = 0;
+    (function next() {
+      if (!ENDPOINT) return finish('fail');
+      once(body).then(function (result) {
+        attempt++;
+        if (result === 'retry' && attempt < waits.length) return setTimeout(next, waits[attempt]);
+        finish(result);
+      });
+    })();
+  }
+
+  function finish(result) {
+    sending = false;
+    if (result === 'ok') {
+      sent = true;
+      $('done-title').textContent = 'Complete';
+      $('done-msg').textContent = 'Thank you. The responses have been received. This page can now be closed.';
+      $('done-ref').textContent = 'Reference: ' + RESPONSE_ID + '. It is not linked to you. To have these ' +
+        'responses withdrawn later, quote this reference.';
+      $('done-ref').classList.remove('hidden');
+    } else {
+      $('done-title').textContent = 'Not sent yet';
+      $('done-msg').textContent = 'The responses could not be sent. They are still held on this page: ' +
+        'keep it open, check the connection, and try again.';
+      $('retry-row').classList.remove('hidden');
+    }
+  }
+
+  // Answers exist only in this page until they are sent.
+  window.addEventListener('beforeunload', function (e) {
+    if (answers.length && !sent) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  $('go-brief').addEventListener('click', function () { show('s-brief'); });
+
+  $('go-sort').addEventListener('click', function () {
+    show('s-sort');
+    renderItem();
+  });
+
+  $('finish').addEventListener('click', function () {
+    show('s-done');
+    send();
+  });
+
+  $('retry').addEventListener('click', send);
+
+  renderLikert();
+})();
+</script>
+</body>
+</html>
