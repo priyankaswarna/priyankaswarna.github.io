@@ -100,8 +100,20 @@
     <input type="text" id="a1" maxlength="4000">
     <label class="q" for="a2">Current type of role (a word or two)</label>
     <input type="text" id="a2" maxlength="4000">
-    <label class="q" for="a3">Approximate size of organisation</label>
-    <input type="text" id="a3" maxlength="4000">
+    <label class="q" for="a3">Industry</label>
+    <select id="a3">
+      <option value="">Select&hellip;</option>
+      <option>Financial services</option>
+      <option>Healthcare</option>
+      <option>Public sector</option>
+      <option>Technology</option>
+      <option>Manufacturing</option>
+      <option>Retail &amp; consumer</option>
+      <option>Energy &amp; utilities</option>
+      <option>Telecoms &amp; media</option>
+      <option>Professional services</option>
+      <option>Other</option>
+    </select>
   </div>
   <button id="go-brief2">Continue</button>
 </section>
@@ -336,7 +348,7 @@
       answers: answers,
       likert: likert,
       open: { hardest: $('o1').value, notAllowed: $('o2').value, addRemove: $('o3').value },
-      about: { years: $('a1').value, role: $('a2').value, orgSize: $('a3').value }
+      about: { years: $('a1').value, role: $('a2').value, industry: $('a3').value }
     };
   }
 
