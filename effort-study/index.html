@@ -91,7 +91,34 @@
   <button id="go-brief">Start</button>
 </section>
 
-<!-- ========== 2. BRIEFING ========== -->
+<!-- ========== 2. BACKGROUND ========== -->
+<section id="s-about" class="hidden">
+  <h1>About you</h1>
+  <div class="card">
+    <p class="small muted">Background, so the group can be described without identifying anyone.</p>
+    <label class="q" for="a1">Approximate years of experience in this field</label>
+    <input type="text" id="a1" maxlength="4000">
+    <label class="q" for="a2">Current type of role (a word or two)</label>
+    <input type="text" id="a2" maxlength="4000">
+    <label class="q" for="a3">Industry</label>
+    <select id="a3">
+      <option value="">Select&hellip;</option>
+      <option>Financial services</option>
+      <option>Healthcare</option>
+      <option>Public sector</option>
+      <option>Technology</option>
+      <option>Manufacturing</option>
+      <option>Retail &amp; consumer</option>
+      <option>Energy &amp; utilities</option>
+      <option>Telecoms &amp; media</option>
+      <option>Professional services</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <button id="go-brief2">Continue</button>
+</section>
+
+<!-- ========== 3. BRIEFING ========== -->
 <section id="s-brief" class="hidden">
   <h1>The four categories</h1>
   <div class="card">
@@ -110,7 +137,7 @@
   <button id="go-sort">Begin sorting</button>
 </section>
 
-<!-- ========== 3. SORT ========== -->
+<!-- ========== 4. SORT ========== -->
 <section id="s-sort" class="hidden">
   <div class="bar"><i id="prog"></i></div>
   <p class="small muted" id="counter">1 of 20</p>
@@ -131,7 +158,7 @@
   </details>
 </section>
 
-<!-- ========== 4. QUESTIONS ========== -->
+<!-- ========== 5. QUESTIONS ========== -->
 <section id="s-quest" class="hidden">
   <h1>A few questions</h1>
   <div class="card">
@@ -146,19 +173,10 @@
     <label class="q" for="o3">What should be added or removed?</label>
     <textarea id="o3" rows="3" maxlength="4000"></textarea>
   </div>
-  <div class="card">
-    <p class="small muted">Background, so the group can be described without identifying anyone.</p>
-    <label class="q" for="a1">Approximate years of experience in this field</label>
-    <input type="text" id="a1" maxlength="4000">
-    <label class="q" for="a2">Current type of role (a word or two)</label>
-    <input type="text" id="a2" maxlength="4000">
-    <label class="q" for="a3">Approximate size of organisation</label>
-    <input type="text" id="a3" maxlength="4000">
-  </div>
   <button id="finish">Finish</button>
 </section>
 
-<!-- ========== 5. DONE ========== -->
+<!-- ========== 6. DONE ========== -->
 <section id="s-done" class="hidden">
   <h1 id="done-title">Sending&hellip;</h1>
   <div class="card">
@@ -235,7 +253,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   function show(id) {
-    ['s-intro', 's-brief', 's-sort', 's-quest', 's-done'].forEach(function (s) {
+    ['s-intro', 's-about', 's-brief', 's-sort', 's-quest', 's-done'].forEach(function (s) {
       $(s).classList.toggle('hidden', s !== id);
     });
     window.scrollTo(0, 0);
@@ -330,7 +348,7 @@
       answers: answers,
       likert: likert,
       open: { hardest: $('o1').value, notAllowed: $('o2').value, addRemove: $('o3').value },
-      about: { years: $('a1').value, role: $('a2').value, orgSize: $('a3').value }
+      about: { years: $('a1').value, role: $('a2').value, industry: $('a3').value }
     };
   }
 
@@ -400,7 +418,8 @@
     if (answers.length && !sent) { e.preventDefault(); e.returnValue = ''; }
   });
 
-  $('go-brief').addEventListener('click', function () { show('s-brief'); });
+  $('go-brief').addEventListener('click', function () { show('s-about'); });
+  $('go-brief2').addEventListener('click', function () { show('s-brief'); });
 
   $('go-sort').addEventListener('click', function () {
     show('s-sort');
