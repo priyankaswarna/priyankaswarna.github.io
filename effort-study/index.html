@@ -76,17 +76,22 @@
 <section id="s-intro">
   <h1>Effort categorization study</h1>
   <div class="card">
-    <p>This study examines a method for sorting the work an organisation carries out. The purpose is to
-       establish whether the categories hold up when they are applied by someone other than their author.</p>
-    <p>Four definitions are given, then twenty situations to be sorted, then a short set of questions.
-       It takes about fifteen minutes.</p>
-    <p>There are no correct answers. A situation that fits badly is the most useful result the study can
-       produce, so no effort should be made to force a fit.</p>
-    <p class="small muted"><b>How responses are handled.</b> Responses are anonymous. They are sent
-       when Finish is pressed and used only for this study. Results may be published in a practitioner article. No information identifying a
-       respondent or their employer is recorded or published, and responses may be withdrawn on request.</p>
-    <p class="small muted"><b>Two requests.</b> Complete it alone, without discussion with others taking
-       part. And answer quickly: first instinct is what the study measures, not considered judgement.</p>
+    <p>Thank you for taking part in this study.</p>
+    <p><b>About the study.</b> This study tests a method for categorising the work that organisations do.
+       The aim is to find out whether different practitioners apply the categories in the same way.</p>
+    <p><b>What is involved.</b> You will answer three background questions, read four short category
+       definitions, and then place 20 situations into those categories. A short questionnaire follows.
+       The study takes about 15 minutes.</p>
+    <p>There are no right or wrong answers. If a situation does not fit any category well, that is useful
+       to know, so please do not force a fit.</p>
+    <p class="small muted"><b>Your responses.</b> Taking part is voluntary, and you can stop at any time.
+       Your responses are anonymous and are submitted only when you select Finish. They will be used only
+       for this study, and the results may be published in a practitioner article. No information that
+       could identify you or your employer is requested or published. If you later wish to withdraw your
+       responses, quote the reference number shown at the end.</p>
+    <p class="small muted"><b>Before you start.</b> Please complete the study on your own, without
+       discussing it with others who are taking part, and answer quickly: your first instinct is what
+       matters.</p>
   </div>
   <button id="go-brief">Start</button>
 </section>
@@ -95,7 +100,7 @@
 <section id="s-about" class="hidden">
   <h1>About you</h1>
   <div class="card">
-    <p class="small muted">Background, so the group can be described without identifying anyone.</p>
+    <p class="small muted">These questions are used only to describe the participants as a group.</p>
     <label class="q" for="a1">Approximate years of experience</label>
     <input type="text" id="a1" maxlength="4000">
     <label class="q" for="a2">Current type of role (a word or two)</label>
@@ -132,13 +137,12 @@
         <tr><th>Automation</th><td><b>Do it with technology.</b> Remove manual effort.</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:16px">Each of the twenty situations that follow describes work, or a proposed initiative,
-       within an organisation. For each, select the single category that best describes the change it calls
-       for. An initial judgement is sought; extended deliberation is not required.</p>
-    <p class="small muted">That is the whole briefing. You can reopen it at any
-       point during the sort.</p>
+    <p style="margin-top:16px">Each of the 20 situations that follow describes work, or a proposed piece of
+       work, in an organisation. For each one, choose the category that best describes the change it calls
+       for. Please go with your first instinct; there is no need to deliberate.</p>
+    <p class="small muted">You can view these definitions again at any time during the task.</p>
   </div>
-  <button id="go-sort">Begin sorting</button>
+  <button id="go-sort">Begin</button>
 </section>
 
 <!-- ========== 4. SORT ========== -->
@@ -151,7 +155,7 @@
     <div class="choices" id="choices"></div>
   </div>
   <details>
-    <summary>Remind me of the four categories</summary>
+    <summary>Show the category definitions</summary>
     <table style="margin-top:10px">
       <tbody>
         <tr><th>Consolidation</th><td>Do it less. Remove redundancy.</td></tr>
@@ -167,15 +171,15 @@
 <section id="s-quest" class="hidden">
   <h1>A few questions</h1>
   <div class="card">
-    <p class="small muted">Level of agreement with each statement.</p>
+    <p class="small muted">Please indicate how much you agree with each statement.</p>
     <div id="likert"></div>
   </div>
   <div class="card">
-    <label class="q" for="o1">Which situation was the hardest to place, and for what reason?</label>
+    <label class="q" for="o1">Which situation was the hardest to categorise, and why?</label>
     <textarea id="o1" rows="3" maxlength="4000"></textarea>
-    <label class="q" for="o2">Was any action suggested by a situation that none of the four categories allowed?</label>
+    <label class="q" for="o2">Did any situation call for an action that none of the four categories covered? If so, please describe it.</label>
     <textarea id="o2" rows="3" maxlength="4000"></textarea>
-    <label class="q" for="o3">What should be added or removed?</label>
+    <label class="q" for="o3">Is there anything you would add to, or remove from, the four categories?</label>
     <textarea id="o3" rows="3" maxlength="4000"></textarea>
   </div>
   <button id="finish">Finish</button>
@@ -183,9 +187,9 @@
 
 <!-- ========== 6. DONE ========== -->
 <section id="s-done" class="hidden">
-  <h1 id="done-title">Sending&hellip;</h1>
+  <h1 id="done-title">Submitting&hellip;</h1>
   <div class="card">
-    <p id="done-msg" role="status">Sending the responses. Please keep this page open.</p>
+    <p id="done-msg" role="status">Submitting your responses. Please keep this page open.</p>
     <p id="done-ref" class="small muted hidden"></p>
     <div class="row hidden" id="retry-row">
       <button id="retry">Try again</button>
@@ -385,8 +389,8 @@
   function send() {
     if (sending || sent) return;
     sending = true;
-    $('done-title').textContent = 'Sending\u2026';
-    $('done-msg').textContent = 'Sending the responses. Please keep this page open.';
+    $('done-title').textContent = 'Submitting\u2026';
+    $('done-msg').textContent = 'Submitting your responses. Please keep this page open.';
     $('retry-row').classList.add('hidden');
     var body = JSON.stringify(payload());
     var waits = [0, 2000, 5000];
@@ -406,14 +410,14 @@
     if (result === 'ok') {
       sent = true;
       $('done-title').textContent = 'Complete';
-      $('done-msg').textContent = 'Thank you. The responses have been received. This page can now be closed.';
-      $('done-ref').textContent = 'Reference: ' + RESPONSE_ID + '. It is not linked to you. To have these ' +
-        'responses withdrawn later, quote this reference.';
+      $('done-msg').textContent = 'Thank you for taking part. Your responses have been submitted, and you can now close this page.';
+      $('done-ref').textContent = 'Your reference number is ' + RESPONSE_ID + '. It is not linked to your ' +
+        'identity. If you later wish to withdraw your responses, please quote this number.';
       $('done-ref').classList.remove('hidden');
     } else {
-      $('done-title').textContent = 'Not sent yet';
-      $('done-msg').textContent = 'The responses could not be sent. They are still held on this page: ' +
-        'keep it open, check the connection, and try again.';
+      $('done-title').textContent = 'Not yet submitted';
+      $('done-msg').textContent = 'Your responses could not be submitted, but they have not been lost. ' +
+        'Please keep this page open, check your internet connection, and select Try again.';
       $('retry-row').classList.remove('hidden');
     }
   }
