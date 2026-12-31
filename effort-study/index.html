@@ -103,6 +103,15 @@
     <p class="small muted">These questions are used only to describe the participants as a group.</p>
     <label class="q" for="a1">Approximate years of experience</label>
     <input type="text" id="a1" maxlength="4000">
+    <label class="q" for="a4">Organisation size</label>
+    <select id="a4">
+      <option value="">Select&hellip;</option>
+      <option>Self-employed</option>
+      <option>Up to 50</option>
+      <option>51 to 500</option>
+      <option>501 to 5000</option>
+      <option>Over 5000</option>
+    </select>
     <label class="q" for="a2">Current type of role (a word or two)</label>
     <input type="text" id="a2" maxlength="4000">
     <label class="q" for="a3">Industry</label>
@@ -152,6 +161,7 @@
   <div class="card">
     <p class="small muted">Which category best describes the change this situation calls for?</p>
     <p class="situation" id="situation">—</p>
+    <p class="situation hidden" id="parallel" style="margin-top:1.45em"></p>
     <div class="choices" id="choices"></div>
   </div>
   <details>
@@ -222,7 +232,8 @@
     { key: 'Consolidation', note: 'Do it less' },
     { key: 'Modernization', note: 'Do it different' },
     { key: 'Optimization', note: 'Do it better' },
-    { key: 'Automation', note: 'Do it with technology' }
+    { key: 'Automation', note: 'Do it with technology' },
+    { key: 'None of the above', note: '' }
   ];
 
   var ITEMS = [
@@ -247,6 +258,20 @@
     'A vendor contract auto-renews annually and usage has not been reviewed since signing.',
     'Two acquired companies run separate payroll systems.'
   ];
+
+  // Individual-scale parallels, keyed by item number. Shown under the situation.
+  var PARALLELS = {
+    1: 'Alternatively, you track all your spending in a spreadsheet, in your accounting app and in a notebook, and the three totals disagree.',
+    2: 'Alternatively, your nightly backup takes longer every month and you have never looked at it.',
+    3: 'Alternatively, every Monday morning you spend an hour typing the week\u2019s receipts into a spreadsheet.',
+    4: 'Alternatively, your laptop stops receiving operating system updates next year.',
+    5: 'Alternatively, you and your partner each pay for a separate subscription to the same kind of software.',
+    7: 'Alternatively, you give your details over the phone to book an appointment, then fill them in again on a form when you arrive.',
+    9: 'Alternatively, you pay for a storage unit that is one-tenth full.',
+    17: 'Alternatively, a spreadsheet someone made for themselves is now used by the whole office and nobody maintains it.',
+    18: 'Alternatively, you get three quotes for every purchase even though you always use the same supplier.',
+    19: 'Alternatively, your gym membership renews every year and you have not thought about it since you joined.'
+  };
 
   var STATEMENTS = [
     'Every situation fitted one of the four categories.',
@@ -288,9 +313,12 @@
       b.className = 'choice';
       var strong = document.createElement('b');
       strong.textContent = c.key;
-      var sp = document.createElement('span');
-      sp.textContent = c.note;
-      b.append(strong, sp);
+      b.append(strong);
+      if (c.note) {
+        var sp = document.createElement('span');
+        sp.textContent = c.note;
+        b.append(sp);
+      }
       b.addEventListener('click', function () { pick(c.key); });
       box.appendChild(b);
     });
@@ -299,6 +327,9 @@
   function renderItem() {
     var idx = order[pos];
     $('situation').textContent = ITEMS[idx];
+    var parallel = PARALLELS[idx + 1];
+    $('parallel').textContent = parallel || '';
+    $('parallel').classList.toggle('hidden', !parallel);
     $('counter').textContent = (pos + 1) + ' of ' + ITEMS.length;
     $('prog').style.width = ((pos / ITEMS.length) * 100) + '%';
     renderChoices();
@@ -357,7 +388,7 @@
       answers: answers,
       likert: likert,
       open: { hardest: $('o1').value, notAllowed: $('o2').value, addRemove: $('o3').value },
-      about: { years: $('a1').value, role: $('a2').value, industry: $('a3').value }
+      about: { years: $('a1').value, orgSize: $('a4').value, role: $('a2').value, industry: $('a3').value }
     };
   }
 
